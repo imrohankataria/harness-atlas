@@ -1,0 +1,48 @@
+name: Propose a harness
+description: Propose a sourced HarnessCard for inclusion.
+title: "[Harness]: "
+labels: ["catalog"]
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Project
+      description: Canonical project name and repository URL.
+    validations:
+      required: true
+  - type: dropdown
+    id: class
+    attributes:
+      label: Operational class
+      options:
+        - coding-harness
+        - agent-runtime
+        - orchestrator
+        - framework
+        - meta-harness
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: Decision value
+      description: What meaningful operating decision would this entry help someone make?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary sources
+      description: Provide dated primary sources for material claims.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Publication checks
+      options:
+        - label: I have not included secrets, private data, or evidence I cannot publish.
+          required: true
+        - label: I understand that vendor statements remain vendor-claimed until independently verified.
+          required: true
+

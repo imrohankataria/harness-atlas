@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/imrohankataria/harness-atlas/blob/main/schema/harness-card.schema.json",
+  "title": "HarnessCard",
+  "description": "A provenance-aware record for an AI agent harness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "slug",
+    "name",
+    "summary",
+    "class",
+    "project",
+    "capabilities",
+    "enterprise_controls",
+    "claims",
+    "last_reviewed"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "class": {
+      "type": "string",
+      "enum": ["coding-harness", "agent-runtime", "orchestrator", "framework", "meta-harness"]
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["homepage", "repository", "license"],
+      "properties": {
+        "homepage": { "type": "string", "format": "uri" },
+        "repository": { "type": "string", "format": "uri" },
+        "license": { "type": "string", "minLength": 1 }
+      }
+    },
+    "deployment": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["local", "self-hosted", "managed-cloud", "hybrid"]
+      }
+    },
+    "capabilities": { "$ref": "#/$defs/capabilityMap" },
+    "enterprise_controls": { "$ref": "#/$defs/capabilityMap" },
+    "claims": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/claim" }
+    },
+    "last_reviewed": { "type": "string", "format": "date" },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "evidenceStatus": {
+      "type": "string",
+      "enum": ["verified", "vendor-claimed", "community-reported", "unknown"]
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "$ref": "#/$defs/evidenceStatus" },
+        "summary": { "type": "string" },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "capabilityMap": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/capability" }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "statement", "status", "sources"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "statement": { "type": "string", "minLength": 1 },
+        "status": { "$ref": "#/$defs/evidenceStatus" },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" }
+        },
+        "verified_at": { "type": "string", "format": "date" }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "example-harness",
+  "name": "Example Harness",
+  "summary": "A non-catalog example showing the minimum HarnessCard structure.",
+  "class": "agent-runtime",
+  "project": {
+    "homepage": "https://example.com",
+    "repository": "https://github.com/example/example-harness",
+    "license": "Unknown"
+  },
+  "deployment": ["local"],
+  "capabilities": {
+    "tool_use": {
+      "status": "vendor-claimed",
+      "summary": "The project documentation describes tool execution.",
+      "sources": ["https://example.com/docs/tools"]
+    },
+    "resumability": {
+      "status": "unknown",
+      "summary": "No dated evidence has been admitted.",
+      "sources": []
+    }
+  },
+  "enterprise_controls": {
+    "audit_logs": {
+      "status": "unknown",
+      "summary": "No dated evidence has been admitted.",
+      "sources": []
+    }
+  },
+  "claims": [
+    {
+      "id": "tool-execution",
+      "statement": "The project documentation describes a tool execution interface.",
+      "status": "vendor-claimed",
+      "sources": ["https://example.com/docs/tools"]
+    }
+  ],
+  "last_reviewed": "2026-08-17",
+  "notes": "Example only. Do not copy placeholder claims into the catalog."
+}
+
